@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FunLingo · 有趣的语言学习</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2IiByb2xlPSJpbWciPjx0aXRsZT5GdW5MaW5nbzwvdGl0bGU+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByeD0iMy41IiBmaWxsPSIjMzUyMEM0Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMyAxMlY1UTMgNCA1IDMuNUwxMCAyTDEyIDRMNS41IDZWNy40TDcgN1Y5TDUuNSA5LjVWMTAuOFpNOCA2Ljc1TDEwLjUgNlYxMEw4IDExWk04IDEyLjdMMTIuNSAxMUgxNUwxMyAxM0g4WiIvPjxwYXRoIGZpbGw9IiNGRjkzMkYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTIuNiA5US0yIDE0IDYgMTJRMTQgMTAgMTQuNSA3UTE2LjUgMTAgNiAxM1EtMiAxNSAyLjYgOVoiLz48Y2lyY2xlIGN4PSIxMyIgY3k9IjYuMyIgcj0iMS4yIiBmaWxsPSIjRkY5MzJGIi8+PC9zdmc+">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#courses" aria-label="FunLingo 首页">
+        <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgOTAwIDIwMCIgcm9sZT0iaW1nIj48dGl0bGU+RnVuTGluZ288L3RpdGxlPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ5IDIzKSBzY2FsZSgwLjQ4KSI+PGRlZnM+PGNsaXBQYXRoIGlkPSJjdXQiPjxwYXRoIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTS05MCAtMTBINDEwVjM0MEgtOTBaIE0tNSAyNzFDNjEgMjc0IDE3MyAyNDUgMjY0IDIwNEwyNjYgMjM0QzE4NyAyNzAgNjggMzAzIC01IDI5OFoiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjY3V0KSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJ0b3AiIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBzdG9wLWNvbG9yPSIjMzUyNEM5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDgzNEZGIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InN0ZW0iIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBzdG9wLWNvbG9yPSIjMjgxMEI5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDAyNkVFIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImZvb3QiIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBzdG9wLWNvbG9yPSIjNjkyNURCIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOUI1MUZGIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0idXJsKCNzdGVtKSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAzMjBWMTEzTDc2IDEwNFYxNThMMjI0IDEyMEwxNDEgMjA4TDc2IDIyNFYyNThaIi8+PHBhdGggZmlsbD0idXJsKCN0b3ApIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDE3NFYxMTZRMCA1OSA3MyA0MkwyNDYgMEwzMTYgNTlMNzYgMTIwWiIvPjxwYXRoIGZpbGw9IiNGRjY5NUUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTI0NiAwTDMxNiA1OUwxOTkgODlaIi8+PHBhdGggZmlsbD0iI0I1N0FGRiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTQwIDIwN0wyMjQgMTIwVjI0OUwxNDAgMzIwWiIvPjxwYXRoIGZpbGw9InVybCgjZm9vdCkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTE0MCAzMjBMMjI0IDI0OEgzNjBMMzAyIDMyMFoiLz48L2c+PHBhdGggZmlsbD0iI0ZGNjUwQiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNLTUgMTg4Qy00NyAyMTYgLTg1IDI1OCAtNjcgMjc4Qy0zMiAzMTggMTYxIDI3OCAyNzMgMjI1QzM4MSAxNzQgNDExIDEyMSAzNTMgMTE2TDM1MSAxMjBDMzg1IDEzMSAzNDQgMTcyIDI2NCAyMDlDMTUzIDI2MCAtMTkgMjk3IC01MiAyNjhDLTY0IDI1NyAtNDIgMjI0IC01IDE5NVoiLz48cGF0aCBmaWxsPSIjRkY2NTBCIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMzAgMTUxUTI2MCAxMzcgMjk4IDEyNkwyOTUgMTMyUTI2MCAxNDMgMjMwIDE1OFoiLz48Y2lyY2xlIGN4PSIzMjciIGN5PSIxMTMiIHI9IjIyIiBmaWxsPSIjRkY2NTBCIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiA0Mykgc2NhbGUoMSkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMCkgc2NhbGUoMSkiPjxwYXRoIGZpbGw9IiMyMTEwNzgiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTAgMEg4OEw3MiAyMkgyNVY0Mkg3Mkw1NiA2NEgyNVYxMDBIMFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODMgMCkgc2NhbGUoMSkiPjxwYXRoIGZpbGw9IiMyMTEwNzgiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTAgMjVIMjRWNzVMMjcgNzhINDlMNTIgNzVWMjVINzZWODVMNjEgMTAwSDE1TDAgODVaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2OSAwKSBzY2FsZSgxKSI+PHBhdGggZmlsbD0iIzIxMTA3OCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAyNUg2MUw3NiA0MFYxMDBINTJWNTBMNDkgNDdIMjRWMTAwSDBaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiAwKSBzY2FsZSgxKSI+PHBhdGggZmlsbD0iIzIxMTA3OCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAwSDI1Vjc3SDc5TDYyIDEwMEgwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNDAgMCkgc2NhbGUoMSkiPjxwYXRoIGZpbGw9IiMyMTEwNzgiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTAgMEgyNFYxOEgwWk0wIDI1SDI0VjEwMEgwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzUgMCkgc2NhbGUoMSkiPjxwYXRoIGZpbGw9IiMyMTEwNzgiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTAgMjVINjFMNzYgNDBWMTAwSDUyVjUwTDQ5IDQ3SDI0VjEwMEgwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NjEgMCkgc2NhbGUoMSkiPjxwYXRoIGZpbGw9IiMyMTEwNzgiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTE1IDI1SDc4VjExMUw2MyAxMjZIMEwxNSAxMDZINTJMNTQgMTA0Vjk0SDE1TDAgODBWNDBaTTI3IDQ2TDI0IDQ5VjcwTDI3IDczSDU0VjQ2WiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NDkgMCkgc2NhbGUoMSkiPjxwYXRoIGZpbGw9IiMyMTEwNzgiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTE1IDI1SDY0TDc5IDQwVjg1TDY0IDEwMEgxNUwwIDg1VjQwWk0yNyA0N0wyNCA1MFY3NUwyNyA3OEg1Mkw1NSA3NVY1MEw1MiA0N1oiLz48L2c+PC9nPjwvc3ZnPg==" alt="FunLingo">
+      </a>
+      <div class="nav-right">
+        <div class="links">
+          <a href="#courses">学习模块</a>
+          <a href="#languages">多语种专区</a>
+          <a href="#about" class="pill-link">关于我们</a>
+        </div>
+        <button type="button" id="themeToggle" class="theme-toggle" title="切换白天 / 夜间模式" aria-label="切换白天或夜间模式">🌙</button>
+        <select id="language" aria-label="学习语言"></select>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 顶部横版图片轮播（放进 banners/01.png、02.png... 自动加入） -->
+    <section class="hero" id="hero" aria-label="品牌横幅轮播">
+      <div class="hero-media" id="heroMedia">
+        <img id="heroImg" src="campus.png" alt="FunLingo 校园插画">
+      </div>
+      <div class="hero-body">
+        <span class="eyebrow" id="heroEyebrow">FunLingo · 多语种互动剧场</span>
+        <h1 id="heroTitle">从一句你好，到开口对话。</h1>
+        <p id="heroDesc">听角色对话，点词看释义，再跟读一遍。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="start" href="#courses">▶　开始学习</a>
+          <a class="btn btn-secondary" href="#languages">浏览全部语种</a>
+        </div>
+      </div>
+      <div class="hero-controls" id="heroControls" hidden>
+        <button type="button" class="hero-arrow" id="heroPrev" aria-label="上一张">‹</button>
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="切换横幅"></div>
+        <button type="button" class="hero-arrow" id="heroNext" aria-label="下一张">›</button>
+      </div>
+    </section>
+
+    <div class="row section-head" id="courses">
+      <h2 id="heading">阿拉伯语学习模块</h2>
+      <div class="section-meta">
+        <span class="badge" id="count">共 2 课</span>
+        <span class="badge badge-ok" id="progressBadge">已学习 0 / 2</span>
+      </div>
+    </div>
+
+    <div class="row" id="filters">
+      <label>册别 / 单元 <select id="volume"></select></label>
+    </div>
+    <div class="topic-pills" id="topicPills" hidden></div>
+
+    <div class="grid" id="cards"></div>
+
+    <div class="row section-head" id="languages">
+      <h2>多语种学习专区</h2>
+      <span class="badge badge-muted">点击已上线语种即可切换</span>
+    </div>
+    <div class="lang-grid" id="langGrid"></div>
+
+    <article id="about" tabindex="-1">
+      <div class="about-left">
+        <b>关于我们</b>
+        <h2>FunLingo 有趣的语言学习</h2>
+        <p>FunLingo 是面向中文使用者的多语种互动学习平台。在这里，你可以走进不同的生活场景，听角色对话，点开不懂的词，再试着换个角色说一遍。</p>
+        <p>课程内容根据教材整理，插画与网页由 AI 工具辅助制作。</p>
+      </div>
+      <div class="about-right">
+        <div class="about-creator-text">
+          <b>创作者的话</b>
+          <h2>你好，我也在学外语。</h2>
+          <p>学外语时，我常常想，要是课本里的人物能开口说话，我还能随时停下来跟读，该多好。于是我做了 FunLingo，把自己想用的学习工具分享给你。</p>
+          <strong>微信公众号 · 从一叶到晚秋</strong><br>
+          <span>见一叶而知天下，行至晚秋皆成诗。</span>
+        </div>
+        <button type="button" class="sig-frame" id="sigBtn" title="点击查看大图" aria-label="查看从一叶到晚秋签名大图">
+          <img id="sigImg" src="signature-day.jpg" alt="从一叶到晚秋 · 个人签名">
+        </button>
+      </div>
+    </article>
+
+    <footer>
+      <strong>FunLingo　·　有趣的语言学习</strong>
+      <div class="footer-links">
+        <a href="#courses">学习模块</a>
+        <a href="#languages">多语种专区</a>
+        <a href="#about">关于我们 ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 签名大图预览 -->
+  <div id="sigModal" class="sig-modal" hidden role="dialog" aria-modal="true" aria-label="个人签名大图">
+    <button type="button" class="sig-close" id="sigClose" aria-label="关闭大图">×</button>
+    <img id="sigModalImg" src="signature-day.jpg" alt="从一叶到晚秋 · 个人签名大图">
+  </div>
+
+  <!-- 全屏可拖拽互动吉祥物浮窗 -->
+  <div id="mascotWidget" class="mascot-widget" aria-label="FunLingo 学习伙伴">
+    <div class="mascot-panel" id="mascotPanel" hidden>
+      <div class="mascot-panel-head">
+        <strong>FunLingo 小伙伴</strong>
+        <button type="button" class="mascot-icon-btn" id="mascotMinimize" title="收起到角落" aria-label="收起吉祥物">—</button>
+      </div>
+      <p class="mascot-say" id="mascotSay">嗨！拖动我放到任意位置，点我一起学一句外语吧～</p>
+      <div class="mascot-phrase" id="mascotPhrase" hidden>
+        <span class="badge" id="mpLang">阿拉伯语</span>
+        <div class="mp-text" id="mpText" dir="auto">أَهْلًا وَسَهْلًا</div>
+        <div class="mp-zh" id="mpZh">欢迎 / 你好</div>
+      </div>
+      <label class="mascot-lang-row">
+        <span>学习语言</span>
+        <select id="mpLangSelect" aria-label="选择吉祥物教学语言">
+          <option value="ar">阿拉伯语</option>
+          <option value="en">英语</option>
+          <option value="es">西班牙语</option>
+          <option value="ja">日语</option>
+          <option value="fr">法语</option>
+        </select>
+      </label>
+      <div class="mascot-actions">
+        <button type="button" class="btn-sm" id="btnPhrase">教我一句</button>
+        <button type="button" class="btn-ghost btn-sm" id="btnSpeak" hidden>🔊 读一遍</button>
+        <button type="button" class="btn-outline btn-sm" id="btnPet">摸摸头</button>
+        <button type="button" class="btn-outline btn-sm" id="btnResume">继续学习</button>
+      </div>
+    </div>
+
+    <button type="button" class="mascot-fab" id="mascotFab" aria-label="点击与 FunLingo 吉祥物互动，按住可拖动">
+      <img src="mascot.png" alt="FunLingo 吉祥物" draggable="false">
+      <span class="mascot-tip" id="mascotTip">点我互动</span>
+    </button>
+  </div>
+
+  <button type="button" class="mascot-restore" id="mascotRestore" hidden aria-label="唤出 FunLingo 吉祥物">
+    <img src="mascot.png" alt="">
+    <span>唤出伙伴</span>
+  </button>
+
+  <div id="lesson" hidden>
+    <div class="bar">
+      <a href="#courses">← 课程目录</a>
+      <strong id="nameplate"></strong>
+      <div class="bar-actions">
+        <button type="button" id="markDone">标记已学</button>
+        <a id="openRaw" class="hide-sm" target="_blank" rel="noopener noreferrer">新窗口打开 ↗</a>
+        <a id="next">下一课 →</a>
+      </div>
+    </div>
+    <iframe title="互动课程" allow="autoplay"></iframe>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="catalog.js"></script>
+  <script src="phrases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
