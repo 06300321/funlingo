@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FunLingo 互动课堂</title>
+  <title>第三课：أَنَا مَسْرُورٌ بِلِقَائِكَ | FunLingo</title>
   <style>
     :root {
-      --bg: #fdfaf5;
+      --bg: #f5f8f8;
       --card: #ffffff;
       --primary: #2b6e63;
       --primary-light: #e6f2ef;
       --accent: #d97736;
       --text: #222926;
       --muted: #66736e;
-      --border: #e5e0d5;
-      --shadow: 0 6px 20px rgba(34, 41, 38, 0.06);
-      --radius: 16px;
+      --border: #e2edea;
+      --shadow: 0 8px 24px rgba(34, 41, 38, 0.05);
+      --radius: 18px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -27,13 +27,14 @@
       position: relative;
       overflow-x: hidden;
     }
+    /* 品牌斜向水印 */
     body::before {
       content: "从一叶到晚秋  ·  FunLingo";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.035;
+      opacity: 0.025;
       font-size: 28px;
       font-weight: 700;
       color: var(--primary);
@@ -65,23 +66,95 @@
     header h1 { font-size: 1.5rem; margin-bottom: 4px; }
     header .ar-title { font-size: 1.85rem; color: #fce8d5; margin: 4px 0 8px; }
     header p { font-size: 0.92rem; opacity: 0.92; }
+
+    /* 顶栏快捷入口（返回首页 / 切换标签） */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--card);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .home-link:hover { background: var(--primary-light); }
+
+    /* 课文插画大图 */
+    .scene-cover-box {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .scene-cover {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .scene-caption {
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: #fafcfc;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    /* 控制栏 */
     .toolbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       background: var(--card); border: 1px solid var(--border); padding: 12px 16px;
-      border-radius: 12px; margin-bottom: 18px;
+      border-radius: 12px; margin-bottom: 16px; box-shadow: var(--shadow);
     }
     .speed-group { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; }
     .speed-btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 5px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
     .speed-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* 标签页 */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 9px 18px; border-radius: 12px; font-size: 0.94rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* 对话卡片 */
     .dialogue-list { display: flex; flex-direction: column; gap: 14px; }
     .bubble-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px 18px; box-shadow: var(--shadow); transition: border-color 0.15s ease;
+      padding: 16px 18px; box-shadow: var(--shadow); transition: all 0.2s ease;
     }
-    .bubble-card.playing { border-color: var(--accent); background: #fffaf4; }
+    .bubble-card.playing { border-color: var(--accent); background: #fffaf4; transform: translateY(-1px); }
     .bubble-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 10px; }
-    .speaker { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.95rem; }
-    .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; }
+    .speaker { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; }
+    .avatar-img {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--primary-light); background: #e6f2ef; flex-shrink: 0;
+    }
+    .speaker-info { display: flex; flex-direction: column; }
+    .speaker-name { color: var(--text); font-size: 0.95rem; }
+    .speaker-role { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+
     .play-btn {
       border: none; background: var(--primary-light); color: var(--primary); padding: 6px 14px;
       border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
@@ -95,6 +168,23 @@
     }
     .word-chip:hover { background: #fcebd9; color: #9e4710; }
     .zh-line { font-size: 0.94rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 8px; }
+
+    /* 语法卡片与表格 */
+    .section-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .section-card h2 { font-size: 1.12rem; color: var(--primary); margin-bottom: 12px; }
+    .pattern-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .pattern-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: #fafcfc; }
+    .pattern-item .ar { display: block; text-align: right; margin-bottom: 4px; color: var(--primary); }
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; text-align: center; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 7px; }
+    th { background: var(--primary-light); color: var(--primary); }
+    td .ar { font-size: 1.35rem; }
+
+    /* 弹窗与提示 */
     .word-modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: none;
       align-items: center; justify-content: center; z-index: 999; padding: 16px;
@@ -115,15 +205,26 @@
 </head>
 <body>
   <div class="container">
+    <div class="top-nav">
+      <a class="home-link" href="./index.html">← 返回 FunLingo 首页</a>
+      <span style="font-size:0.84rem;color:var(--muted);">从一叶到晚秋 · 整合直连版</span>
+    </div>
+
     <header>
-      <div class="badge" id="lessonBadge">FunLingo</div>
-      <h1 id="lessonTitle">加载中...</h1>
-      <div class="ar ar-title" id="lessonArTitle"></div>
-      <p id="lessonDesc"></p>
+      <div class="badge">FunLingo · 阿拉伯语第三课</div>
+      <h1>认识新朋友与国籍表达</h1>
+      <div class="ar ar-title">أَنَا مَسْرُورٌ بِلِقَائِكَ</div>
+      <p>点击阿文句子播放 MP3 音频；点击任意阿文单词查看中文释义与语法提示。</p>
     </header>
 
+    <!-- 新海诚大场景插画 -->
+    <div class="scene-cover-box" id="sceneBox">
+      <img class="scene-cover" src="images/lesson-03-shinkai.jpg" alt="第三课课文场景插画" onerror="document.getElementById('sceneBox').style.display='none'" />
+      <div class="scene-caption">第三课场景：萨米哈、哈菲兹、马吉德和娜杰娃在校园相遇</div>
+    </div>
+
     <div class="toolbar">
-      <div style="font-size:0.86rem;color:var(--muted);">点击阿文句子播放音频，点击任意阿文单词看中文释义。</div>
+      <div style="font-size:0.86rem;color:var(--muted);">纯阿文 + 中文精讲（无音标转写）</div>
       <div class="speed-group">
         <span>播放语速：</span>
         <button class="speed-btn" data-speed="0.75">0.75x</button>
@@ -131,7 +232,44 @@
       </div>
     </div>
 
-    <div class="dialogue-list" id="dialogueList"></div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="dialogue">课文对话剧场</button>
+      <button class="tab-btn" data-tab="grammar">语法表与句型</button>
+    </div>
+
+    <!-- 标签页 1：对话剧场 -->
+    <section id="dialogue" class="panel active">
+      <div class="dialogue-list" id="dialogueList"></div>
+    </section>
+
+    <!-- 标签页 2：语法表 -->
+    <section id="grammar" class="panel">
+      <div class="section-card">
+        <h2>国籍问答核心句型</h2>
+        <div class="pattern-grid">
+          <div class="pattern-item"><span class="ar">جِنْسِيَّتُكَ ؟ — أَنَا صِينِيٌّ .</span><div>你的（男）国籍是？— 我是中国人（男）。</div></div>
+          <div class="pattern-item"><span class="ar">جِنْسِيَّتُكِ ؟ — أَنَا صِينِيَّةٌ .</span><div>你的（女）国籍是？— 我是中国人（女）。</div></div>
+          <div class="pattern-item"><span class="ar">جِنْسِيَّتُهُ ؟ — هُوَ سُورِيٌّ .</span><div>他的国籍是？— 他是叙利亚人。</div></div>
+          <div class="pattern-item"><span class="ar">جِنْسِيَّتُهَا ؟ — هِيَ سُورِيَّةٌ .</span><div>她的国籍是？— 她是叙利亚人。</div></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>属格接尾人称代词表（<span class="ar">ضَمَائِرُ الْجَرِّ الْمُتَّصِلَةُ</span>）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>数</th><th>第三人称·阳</th><th>第三人称·阴</th><th>第二人称·阳</th><th>第二人称·阴</th><th>第一人称</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>单数</th><td><span class="ar">ــهُ</span></td><td><span class="ar">ــهَا</span></td><td><span class="ar">ــكَ</span></td><td><span class="ar">ــكِ</span></td><td><span class="ar">ــِي</span></td></tr>
+              <tr><th>双数</th><td><span class="ar">ــهُمَا</span></td><td><span class="ar">ــهُمَا</span></td><td><span class="ar">ــكُمَا</span></td><td><span class="ar">ــكُمَا</span></td><td>—</td></tr>
+              <tr><th>复数</th><td><span class="ar">ــهُمْ</span></td><td><span class="ar">ــهُنَّ</span></td><td><span class="ar">ــكُمْ</span></td><td><span class="ar">ــكُنَّ</span></td><td><span class="ar">ــنَا</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
     <footer>从一叶到晚秋 · FunLingo（funlingo.xyz）</footer>
   </div>
@@ -148,17 +286,64 @@
   <div id="toast"></div>
 
   <script>
-    const params = new URLSearchParams(location.search);
-    const dataFile = params.get("file") || "data/lesson-03.json";
-    let playbackRate = 1, currentAudio = null, currentCard = null, vocab = {};
-    const colors = { s: "#d97736", h: "#2b6e63", m: "#3b6ea5", n: "#9b59b6" };
+    const vocab = {
+      "السَّلَامُ": { pos: "名词", zh: "平安、和平", note: "常见问候语开头" },
+      "عَلَيْكُمْ": { pos: "介词+代词", zh: "愿（平安）降临你们", note: "عَلَى + كُمْ" },
+      "مَا": { pos: "疑问代词", zh: "什么", note: "用于询问姓名、国籍等" },
+      "اسْمُكَ": { pos: "名词+代词", zh: "你的名字（男）", note: "اسْم + كَ" },
+      "اسْمُكِ": { pos: "名词+代词", zh: "你的名字（女）", note: "اسْم + كِ" },
+      "اسْمِي": { pos: "名词+代词", zh: "我的名字", note: "اسْم + ي" },
+      "حَافِظٌ": { pos: "人名（男）", zh: "哈菲兹", note: "埃及男学生" },
+      "سَمِيحَةُ": { pos: "人名（女）", zh: "萨米哈", note: "中国女医生" },
+      "مَاجِدٌ": { pos: "人名（男）", zh: "马吉德", note: "萨米哈的同事" },
+      "نَجْوَى": { pos: "人名（女）", zh: "娜杰娃", note: "叙利亚女医生" },
+      "أَنَا": { pos: "人称代词", zh: "我", note: "男女通用" },
+      "مَسْرُورٌ": { pos: "形容词（阳）", zh: "高兴的", note: "男性自称" },
+      "مَسْرُورَةٌ": { pos: "形容词（阴）", zh: "高兴的", note: "女性自称" },
+      "بِلِقَائِكَ": { pos: "介词+名词+代词", zh: "见到你（男）", note: "بِ + لِقَاء + كَ" },
+      "بِلِقَائِكِ": { pos: "介词+名词+代词", zh: "见到你（女）", note: "بِ + لِقَاء + كِ" },
+      "صِينِيٌّ": { pos: "国籍词（阳）", zh: "中国人（男）", note: "阴性为 صِينِيَّةٌ" },
+      "صِينِيَّةٌ": { pos: "国籍词（阴）", zh: "中国人（女）", note: "词尾 ة 表阴性" },
+      "مِصْرِيٌّ": { pos: "国籍词（阳）", zh: "埃及人（男）", note: "阴性为 مِصْرِيَّةٌ" },
+      "طَالِبٌ": { pos: "名词（阳）", zh: "男学生", note: "阴性为 طَالِبَةٌ" },
+      "طَالِبَةٌ": { pos: "名词（阴）", zh: "女学生", note: "词尾 ة 表阴性" },
+      "طَبِيبَةٌ": { pos: "名词（阴）", zh: "女医生", note: "阳性为 طَبِيبٌ" },
+      "سُورِيَّةٌ": { pos: "国籍词（阴）", zh: "叙利亚人（女）", note: "阳性为 سُورِيٌّ" },
+      "زَمِيلِي": { pos: "名词+代词", zh: "我的同事/同学", note: "زَمِيل + ي" },
+      "فُرْصَةٌ": { pos: "名词", zh: "机会", note: "فُرْصَةٌ سَعِيدَةٌ = 幸会" },
+      "سَعِيدَةٌ": { pos: "形容词（阴）", zh: "愉快的", note: "常用寒暄" }
+    };
 
+    const dialogue = [
+      { code: "s", name: "萨米哈（سَمِيحَة）", role: "中国女医生", avatar: "images/avatar-s.jpg", audio: "ar/intro/01/003/audio/01.mp3", ar: "السَّلَامُ عَلَيْكُمْ !", zh: "祝你们平安！（你好！）" },
+      { code: "h", name: "哈菲兹（حَافِظ）", role: "埃及男学生", avatar: "images/avatar-h.jpg", audio: "ar/intro/01/003/audio/02.mp3", ar: "وَعَلَيْكُمُ السَّلَامُ !", zh: "也祝你们平安！（你好！）" },
+      { code: "s", name: "萨米哈（سَمِيحَة）", role: "中国女医生", avatar: "images/avatar-s.jpg", audio: "ar/intro/01/003/audio/03.mp3", ar: "مَا اسْمُكَ ؟", zh: "你叫什么名字？（对男性）" },
+      { code: "h", name: "哈菲兹（حَافِظ）", role: "埃及男学生", avatar: "images/avatar-h.jpg", audio: "ar/intro/01/003/audio/04.mp3", ar: "اسْمِي حَافِظٌ . وَمَا اسْمُكِ ؟", zh: "我叫哈菲兹。你叫什么名字？（对女性）" },
+      { code: "s", name: "萨米哈（سَمِيحَة）", role: "中国女医生", avatar: "images/avatar-s.jpg", audio: "ar/intro/01/003/audio/05.mp3", ar: "اسْمِي سَمِيحَةُ .", zh: "我叫萨米哈。" },
+      { code: "h", name: "哈菲兹（حَافِظ）", role: "埃及男学生", avatar: "images/avatar-h.jpg", audio: "ar/intro/01/003/audio/06.mp3", ar: "أَنَا مَسْرُورٌ بِلِقَائِكِ .", zh: "很高兴见到你。（男性对女性说）" },
+      { code: "s", name: "萨米哈（سَمِيحَة）", role: "中国女医生", avatar: "images/avatar-s.jpg", audio: "ar/intro/01/003/audio/07.mp3", ar: "وَأَنَا كَذَلِكَ .", zh: "我也是。" },
+      { code: "h", name: "哈菲兹（حَافِظ）", role: "埃及男学生", avatar: "images/avatar-h.jpg", audio: "ar/intro/01/003/audio/08.mp3", ar: "هَلْ أَنْتِ صِينِيَّةٌ ؟", zh: "你是中国人吗？" },
+      { code: "s", name: "萨米哈（سَمِيحَة）", role: "中国女医生", avatar: "images/avatar-s.jpg", audio: "ar/intro/01/003/audio/09.mp3", ar: "نَعَمْ ، أَنَا صِينِيَّةٌ . وَمَا جِنْسِيَّتُكَ ؟", zh: "是的，我是中国人。那你是什么国籍？" },
+      { code: "h", name: "哈菲兹（حَافِظ）", role: "埃及男学生", avatar: "images/avatar-h.jpg", audio: "ar/intro/01/003/audio/10.mp3", ar: "أَنَا مِصْرِيٌّ . أَنَا طَالِبٌ مِصْرِيٌّ . هَلْ أَنْتِ طَالِبَةٌ أَيْضًا ؟", zh: "我是埃及人。我是一名埃及学生。你也是学生吗？" },
+      { code: "s", name: "萨米哈（سَمِيحَة）", role: "中国女医生", avatar: "images/avatar-s.jpg", audio: "ar/intro/01/003/audio/11.mp3", ar: "لَا ، أَنَا طَبِيبَةٌ .", zh: "不，我是医生。" },
+      { code: "h", name: "哈菲兹（حَافِظ）", role: "埃及男学生", avatar: "images/avatar-h.jpg", audio: "ar/intro/01/003/audio/12.mp3", ar: "مَنْ هُوَ ؟", zh: "他是谁？" },
+      { code: "s", name: "萨米哈（سَمِيحَة）", role: "中国女医生", avatar: "images/avatar-s.jpg", audio: "ar/intro/01/003/audio/13.mp3", ar: "هُوَ مَاجِدٌ . هُوَ زَمِيلِي .", zh: "他是马吉德。他是我的同事。" },
+      { code: "h", name: "哈菲兹（حَافِظ）", role: "埃及男学生", avatar: "images/avatar-h.jpg", audio: "ar/intro/01/003/audio/14.mp3", ar: "فُرْصَةٌ سَعِيدَةٌ .", zh: "幸会。" },
+      { code: "m", name: "马吉德（مَاجِد）", role: "同事", avatar: "images/avatar-m.jpg", audio: "ar/intro/01/003/audio/15.mp3", ar: "فُرْصَةٌ سَعِيدَةٌ .", zh: "幸会。" },
+      { code: "h", name: "哈菲兹（حَافِظ）", role: "埃及男学生", avatar: "images/avatar-h.jpg", audio: "ar/intro/01/003/audio/16.mp3", ar: "مَنْ هِيَ ؟", zh: "她是谁？" },
+      { code: "s", name: "萨米哈（سَمِيحَة）", role: "中国女医生", avatar: "images/avatar-s.jpg", audio: "ar/intro/01/003/audio/17.mp3", ar: "هِيَ نَجْوَى . هِيَ طَبِيبَةٌ سُورِيَّةٌ .", zh: "她是娜杰娃。她是一位叙利亚女医生。" },
+      { code: "h", name: "哈菲兹（حَافِظ）", role: "埃及男学生", avatar: "images/avatar-h.jpg", audio: "ar/intro/01/003/audio/18.mp3", ar: "أَهْلًا وَسَهْلًا !", zh: "欢迎！" },
+      { code: "n", name: "娜杰娃（نَجْوَى）", role: "叙利亚女医生", avatar: "images/avatar-n.jpg", audio: "ar/intro/01/003/audio/19.mp3", ar: "أَنَا مَسْرُورَةٌ بِلِقَائِكَ !", zh: "很高兴见到你！（女性对男性说）" },
+      { code: "h", name: "哈菲兹（حَافِظ）", role: "埃及男学生", avatar: "images/avatar-h.jpg", audio: "ar/intro/01/003/audio/20.mp3", ar: "مَعَ السَّلَامَةِ .", zh: "再见。" },
+      { code: "s", name: "萨米哈（سَمِيحَة）", role: "中国女医生", avatar: "images/avatar-s.jpg", audio: "ar/intro/01/003/audio/21.mp3", ar: "مَعَ السَّلَامَةِ .", zh: "再见。" }
+    ];
+
+    let playbackRate = 1, currentAudio = null, currentCard = null;
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg; t.style.display = "block";
       clearTimeout(window.__tt); window.__tt = setTimeout(() => t.style.display = "none", 2600);
     }
-
     function renderWords(text) {
       return text.split(/\s+/).map(tok => {
         const clean = tok.replace(/[!.؟،]/g, "");
@@ -166,46 +351,35 @@
       }).join(" ");
     }
 
-    fetch(dataFile)
-      .then(r => { if (!r.ok) throw new Error("找不到课程数据文件：" + dataFile); return r.json(); })
-      .then(data => {
-        document.title = data.title + " | FunLingo";
-        document.getElementById("lessonBadge").textContent = data.badge || "FunLingo";
-        document.getElementById("lessonTitle").textContent = data.title;
-        document.getElementById("lessonArTitle").textContent = data.arTitle || "";
-        document.getElementById("lessonDesc").textContent = data.desc || "";
-        vocab = data.vocab || {};
-
-        const list = document.getElementById("dialogueList");
-        (data.dialogue || []).forEach(item => {
-          const card = document.createElement("div");
-          card.className = "bubble-card";
-          const bg = colors[item.code] || "#2b6e63";
-          card.innerHTML = `
-            <div class="bubble-header">
-              <div class="speaker">
-                <span class="avatar" style="background:${bg}">${(item.code || "A").toUpperCase()}</span>
-                <span>${item.name}</span>
-              </div>
-              <button class="play-btn" data-audio="${item.audio || ""}">▶ 播放</button>
+    const list = document.getElementById("dialogueList");
+    dialogue.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "bubble-card";
+      card.innerHTML = `
+        <div class="bubble-header">
+          <div class="speaker">
+            <img class="avatar-img" src="${item.avatar}" alt="${item.name}" onerror="this.style.display='none'" />
+            <div class="speaker-info">
+              <span class="speaker-name">${item.name}</span>
+              <span class="speaker-role">${item.role}</span>
             </div>
-            <div class="ar-line">${renderWords(item.ar)}</div>
-            <div class="zh-line">${item.zh}</div>
-          `;
-          card.querySelector(".play-btn").addEventListener("click", () => {
-            if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-            if (currentCard) currentCard.classList.remove("playing");
-            if (!item.audio) return showToast("该句暂未配置音频路径");
-            const audio = new Audio(item.audio);
-            audio.playbackRate = playbackRate;
-            currentAudio = audio; currentCard = card; card.classList.add("playing");
-            audio.play().catch(() => { card.classList.remove("playing"); showToast("暂未找到音频：" + item.audio); });
-            audio.onended = () => card.classList.remove("playing");
-          });
-          list.appendChild(card);
-        });
-      })
-      .catch(err => showToast(err.message));
+          </div>
+          <button class="play-btn" data-audio="${item.audio}">▶ 播放</button>
+        </div>
+        <div class="ar-line">${renderWords(item.ar)}</div>
+        <div class="zh-line">${item.zh}</div>
+      `;
+      card.querySelector(".play-btn").addEventListener("click", () => {
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        if (currentCard) currentCard.classList.remove("playing");
+        const audio = new Audio(item.audio);
+        audio.playbackRate = playbackRate;
+        currentAudio = audio; currentCard = card; card.classList.add("playing");
+        audio.play().catch(() => { card.classList.remove("playing"); showToast("暂未找到音频：" + item.audio); });
+        audio.onended = () => card.classList.remove("playing");
+      });
+      list.appendChild(card);
+    });
 
     document.querySelectorAll(".speed-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -213,6 +387,15 @@
         btn.classList.add("active");
         playbackRate = parseFloat(btn.dataset.speed);
         if (currentAudio) currentAudio.playbackRate = playbackRate;
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
       });
     });
 
@@ -225,7 +408,7 @@
       document.getElementById("modalAr").textContent = w;
       document.getElementById("modalPos").textContent = info ? info.pos : "词汇";
       document.getElementById("modalZh").textContent = info ? info.zh : "点击整句播放听读音";
-      document.getElementById("modalNote").textContent = info ? info.note : "后续可在对应 json 的 vocab 中补充释义";
+      document.getElementById("modalNote").textContent = info ? info.note : "后续可继续补充该词条释义";
       modal.classList.add("open");
     });
     document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
