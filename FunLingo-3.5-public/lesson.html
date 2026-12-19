@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FunLingo 互动课堂</title>
+  <style>
+    :root {
+      --bg: #fdfaf5;
+      --card: #ffffff;
+      --primary: #2b6e63;
+      --primary-light: #e6f2ef;
+      --accent: #d97736;
+      --text: #222926;
+      --muted: #66736e;
+      --border: #e5e0d5;
+      --shadow: 0 6px 20px rgba(34, 41, 38, 0.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "从一叶到晚秋  ·  FunLingo";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.035;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-28deg) scale(1.6);
+      letter-spacing: 8px;
+      white-space: nowrap;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px 16px; position: relative; z-index: 1; }
+    .ar {
+      font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Tahoma", sans-serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.45rem;
+      line-height: 2;
+      font-weight: 600;
+    }
+    header {
+      background: linear-gradient(135deg, #2b6e63 0%, #1d4e46 100%);
+      color: #fff;
+      padding: 26px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .badge { display: inline-block; background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; margin-bottom: 8px; }
+    header h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    header .ar-title { font-size: 1.85rem; color: #fce8d5; margin: 4px 0 8px; }
+    header p { font-size: 0.92rem; opacity: 0.92; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--card); border: 1px solid var(--border); padding: 12px 16px;
+      border-radius: 12px; margin-bottom: 18px;
+    }
+    .speed-group { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; }
+    .speed-btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 5px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .speed-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .dialogue-list { display: flex; flex-direction: column; gap: 14px; }
+    .bubble-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; box-shadow: var(--shadow); transition: border-color 0.15s ease;
+    }
+    .bubble-card.playing { border-color: var(--accent); background: #fffaf4; }
+    .bubble-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 10px; }
+    .speaker { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.95rem; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; }
+    .play-btn {
+      border: none; background: var(--primary-light); color: var(--primary); padding: 6px 14px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .play-btn:hover { background: var(--primary); color: #fff; }
+    .ar-line { text-align: right; direction: rtl; margin-bottom: 8px; line-height: 2.25; }
+    .word-chip {
+      display: inline-block; padding: 1px 6px; margin: 0 2px; border-radius: 8px; cursor: pointer;
+      font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Tahoma", sans-serif;
+      font-size: 1.55rem; font-weight: 600;
+    }
+    .word-chip:hover { background: #fcebd9; color: #9e4710; }
+    .zh-line { font-size: 0.94rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 8px; }
+    .word-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: none;
+      align-items: center; justify-content: center; z-index: 999; padding: 16px;
+    }
+    .word-modal-backdrop.open { display: flex; }
+    .word-modal { background: #fff; border-radius: 16px; max-width: 360px; width: 100%; padding: 22px 20px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.2); }
+    .word-modal .modal-ar { font-size: 2.2rem; color: var(--primary); margin-bottom: 6px; font-family: "Noto Naskh Arabic", "Amiri", sans-serif; direction: rtl; }
+    .word-modal .modal-pos { display: inline-block; font-size: 0.78rem; background: var(--primary-light); color: var(--primary); padding: 2px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .word-modal .modal-zh { font-size: 1.08rem; font-weight: 700; margin-bottom: 6px; }
+    .word-modal .modal-note { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .modal-close { border: none; background: var(--primary); color: #fff; padding: 8px 22px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+    footer { text-align: center; font-size: 0.84rem; color: var(--muted); margin-top: 28px; }
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #222926;
+      color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 0.88rem; display: none; z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge" id="lessonBadge">FunLingo</div>
+      <h1 id="lessonTitle">加载中...</h1>
+      <div class="ar ar-title" id="lessonArTitle"></div>
+      <p id="lessonDesc"></p>
+    </header>
+
+    <div class="toolbar">
+      <div style="font-size:0.86rem;color:var(--muted);">点击阿文句子播放音频，点击任意阿文单词看中文释义。</div>
+      <div class="speed-group">
+        <span>播放语速：</span>
+        <button class="speed-btn" data-speed="0.75">0.75x</button>
+        <button class="speed-btn active" data-speed="1">1.0x</button>
+      </div>
+    </div>
+
+    <div class="dialogue-list" id="dialogueList"></div>
+
+    <footer>从一叶到晚秋 · FunLingo（funlingo.xyz）</footer>
+  </div>
+
+  <div class="word-modal-backdrop" id="wordModal">
+    <div class="word-modal">
+      <div class="modal-ar" id="modalAr"></div>
+      <div class="modal-pos" id="modalPos"></div>
+      <div class="modal-zh" id="modalZh"></div>
+      <div class="modal-note" id="modalNote"></div>
+      <button class="modal-close" id="modalClose">关闭</button>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const dataFile = params.get("file") || "data/lesson-03.json";
+    let playbackRate = 1, currentAudio = null, currentCard = null, vocab = {};
+    const colors = { s: "#d97736", h: "#2b6e63", m: "#3b6ea5", n: "#9b59b6" };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      clearTimeout(window.__tt); window.__tt = setTimeout(() => t.style.display = "none", 2600);
+    }
+
+    function renderWords(text) {
+      return text.split(/\s+/).map(tok => {
+        const clean = tok.replace(/[!.؟،]/g, "");
+        return clean ? `<span class="word-chip" data-word="${clean}">${tok}</span>` : `<span>${tok}</span>`;
+      }).join(" ");
+    }
+
+    fetch(dataFile)
+      .then(r => { if (!r.ok) throw new Error("找不到课程数据文件：" + dataFile); return r.json(); })
+      .then(data => {
+        document.title = data.title + " | FunLingo";
+        document.getElementById("lessonBadge").textContent = data.badge || "FunLingo";
+        document.getElementById("lessonTitle").textContent = data.title;
+        document.getElementById("lessonArTitle").textContent = data.arTitle || "";
+        document.getElementById("lessonDesc").textContent = data.desc || "";
+        vocab = data.vocab || {};
+
+        const list = document.getElementById("dialogueList");
+        (data.dialogue || []).forEach(item => {
+          const card = document.createElement("div");
+          card.className = "bubble-card";
+          const bg = colors[item.code] || "#2b6e63";
+          card.innerHTML = `
+            <div class="bubble-header">
+              <div class="speaker">
+                <span class="avatar" style="background:${bg}">${(item.code || "A").toUpperCase()}</span>
+                <span>${item.name}</span>
+              </div>
+              <button class="play-btn" data-audio="${item.audio || ""}">▶ 播放</button>
+            </div>
+            <div class="ar-line">${renderWords(item.ar)}</div>
+            <div class="zh-line">${item.zh}</div>
+          `;
+          card.querySelector(".play-btn").addEventListener("click", () => {
+            if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+            if (currentCard) currentCard.classList.remove("playing");
+            if (!item.audio) return showToast("该句暂未配置音频路径");
+            const audio = new Audio(item.audio);
+            audio.playbackRate = playbackRate;
+            currentAudio = audio; currentCard = card; card.classList.add("playing");
+            audio.play().catch(() => { card.classList.remove("playing"); showToast("暂未找到音频：" + item.audio); });
+            audio.onended = () => card.classList.remove("playing");
+          });
+          list.appendChild(card);
+        });
+      })
+      .catch(err => showToast(err.message));
+
+    document.querySelectorAll(".speed-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        playbackRate = parseFloat(btn.dataset.speed);
+        if (currentAudio) currentAudio.playbackRate = playbackRate;
+      });
+    });
+
+    const modal = document.getElementById("wordModal");
+    document.addEventListener("click", e => {
+      const chip = e.target.closest(".word-chip");
+      if (!chip) return;
+      const w = chip.dataset.word;
+      const info = vocab[w];
+      document.getElementById("modalAr").textContent = w;
+      document.getElementById("modalPos").textContent = info ? info.pos : "词汇";
+      document.getElementById("modalZh").textContent = info ? info.zh : "点击整句播放听读音";
+      document.getElementById("modalNote").textContent = info ? info.note : "后续可在对应 json 的 vocab 中补充释义";
+      modal.classList.add("open");
+    });
+    document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+  </script>
+</body>
+</html>
